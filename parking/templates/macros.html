@@ -1,0 +1,6 @@
+{% macro options(t, values, prefix='') %}{% for v in values %}<option value="{{ v }}">{{ t[prefix ~ v] }}</option>{% endfor %}{% endmacro %}
+{% macro plate(t, id='plate', list='') %}
+<label class="field"><span>{{ t.plate }}</span>
+  <span class="plate-input"><i aria-hidden="true">GE</i><input id="{{ id }}" name="plate" required maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA-123-BB"{% if list %} list="{{ list }}"{% endif %}></span>
+</label>
+{% endmacro %}

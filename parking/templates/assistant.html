@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.chat_title }}</h1>
+<section class="chat">
+  <p class="muted">{{ t.chat_intro }}</p>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div class="samples" id="examples">
+    {%- for q in ("რამდენი ადგილია თავისუფალი?", "დამიჯავშნე ადგილი ხვალ 10 საათზე 2 საათით", "How much is 3 hours of parking?", "როდის ჯობს მოსვლა?") %}
+    <button type="button">{{ q }}</button>
+    {%- endfor %}
+  </div>
+  <form id="chat"><label class="sr" for="message">{{ t.chat_title }}</label><input id="message" maxlength="300" required autocomplete="off" placeholder="{{ t.chat_placeholder }}"><button class="primary">{{ t.send }}</button></form>
+</section>
+{% endblock %}

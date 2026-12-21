@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% block main %}
+<h1>{{ t.nav_gate }}</h1>
+<div class="columns even">
+  <section>
+    <h2>{{ t.photo_title }}</h2>
+    <label class="drop" id="drop"><input type="file" id="photo" accept="image/*" class="sr"><img id="preview" alt="" hidden><span>{{ t.photo_pick }}</span></label>
+    <p class="samples"><span>{{ t.photo_samples }}</span>
+      {%- for p in ("KA482TV", "VI777PP", "GO101OD", "BL000CK") %}
+      <button type="button" data-sample="{{ url_for('static', filename='samples/' ~ p ~ '.jpg') }}"><img src="{{ url_for('static', filename='samples/' ~ p ~ '.jpg') }}" alt="{{ p }}" width="72" height="46" loading="lazy"></button>
+      {%- endfor %}
+      <span class="sim">{{ t.simulated }}</span>
+    </p>
+    <div id="reading" aria-live="polite"></div>
+    <form id="gate">
+      {{ m.plate(t, list='inside') }}<datalist id="inside"></datalist>
+      <div class="row">
+        <label class="field"><span>{{ t.building }}</span><select name="building">{{ m.options(t, lot.BUILDINGS, 'building_') }}</select></label>
+        <label class="field"><span>{{ t.time }}</span><input type="datetime-local" name="at" value="{{ now }}" required></label>
+      </div>
+      <p class="muted small">{{ t.time_note }}</p>
+      <div class="row buttons"><button class="primary" name="action" value="enter">{{ t.enter }}</button><button name="action" value="leave">{{ t.leave }}</button></div>
+    </form>
+  </section>
+  <section id="result" aria-live="polite"><div class="lot-scroll"><div id="map" class="lot"></div></div></section>
+</div>
+{% endblock %}

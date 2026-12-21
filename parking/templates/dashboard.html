@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<h1 class="sr">{{ t.nav_dashboard }}</h1>
+<section class="lot-section">
+  <div class="counter" id="counter"></div>
+  <div class="lot-scroll"><div id="map" class="lot"></div></div>
+  <div class="spot-panel" id="spot"><p class="muted">{{ t.map_hint }}</p></div>
+  <p class="legend muted small">{% for b in lot.BUILDINGS|sort %}<span><b>{{ b }}</b> {{ t['building_' ~ b] }}</span>{% endfor %}<span><b>↑</b> {{ t.gate }}</span></p>
+</section>
+<div class="columns">
+  <section>
+    <h2>{{ t.forecast_title }}</h2>
+    <div id="forecast"></div>
+  </section>
+  <section>
+    <h2>{{ t.today }}</h2>
+    <dl class="facts" id="today"></dl>
+    <h2>{{ t.waiting }}</h2>
+    <div id="waiting"></div>
+  </section>
+</div>
+<section>
+  <h2>{{ t.movements }}</h2>
+  <div class="table-scroll"><table id="movements"></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% macro method(key, how, link, label) %}
+<section class="method" id="{{ key }}">
+  <div><h2>{{ t['ai_' ~ key] }}</h2><p class="lead">{{ t['ai_' ~ key ~ '_why'] }}</p><p>{{ how or t['ai_' ~ key ~ '_how'] }}</p>
+  {% if link %}<p>{{ t.ai_open }}: <a href="{{ link }}">{{ t[label] }}</a></p>{% endif %}</div>
+  <div class="demo">{{ caller() }}</div>
+</section>
+{% endmacro %}
+{% block main %}
+<h1>{{ t.ai_title }}</h1>
+<p class="muted">{{ t.ai_intro }}</p>
+{% call method("search", None, "/", "nav_dashboard") %}
+  <label class="field"><span>{{ t.try_search }}</span><select id="goal">{% for bay in lot.BAYS %}<option{% if bay == "B3" %} selected{% endif %}>{{ bay }}</option>{% endfor %}</select></label>
+  <div class="lot-scroll"><div id="map" class="lot"></div></div><div class="table-scroll"><table id="compare"></table></div>
+{% endcall %}
+{% call method("knowledge", None, "/gate", "nav_gate") %}
+  <form id="facts"><fieldset class="checks"><legend>{{ t.try_knowledge }}</legend>{% for f in given_facts %}<label><input type="checkbox" name="fact" value="{{ f }}"{% if f in ("not_blocked", "vip_permit", "walk_in", "vip_free") %} checked{% endif %}> {{ t['fact_' ~ f] }}</label>{% endfor %}</fieldset></form>
+  <div id="fired" aria-live="polite"></div>
+{% endcall %}
+{% call method("uncertainty", None, "/bookings", "nav_bookings") %}
+  <form id="evidence" class="row"><p class="wide muted small">{{ t.try_uncertainty }}</p>
+    <label class="field"><span>{{ t.rain }}</span><select name="rain">{{ m.options(t, ('unknown', 'yes', 'no')) }}</select></label>
+    <label class="field"><span>{{ t.peak }}</span><select name="peak">{{ m.options(t, ('unknown', 'yes', 'no')) }}</select></label>
+    <label class="field"><span>{{ t.history }}</span><select name="history"><option value="">{{ t.unknown }}</option>{{ m.options(t, ('good', 'poor'), 'history_') }}</select></label>
+  </form>
+  <div id="posterior" aria-live="polite"></div>
+{% endcall %}
+{% call method("optimization", None, "/bookings", "nav_bookings") %}
+  <button id="optimize" type="button">{{ t.optimize }}</button><div id="optimized" aria-live="polite"></div>
+{% endcall %}
+{% call method("learning", None, "/", "nav_dashboard") %}<div id="forecast"></div>{% endcall %}
+{% call method("neural", neural_how, "/gate", "nav_gate") %}<div id="reading"></div>{% endcall %}
+{% call method("nlp", None, "/assistant", "nav_assistant") %}
+  <form id="chat" class="inline"><label class="sr" for="message">{{ t.chat_title }}</label><input id="message" maxlength="300" required value="{{ t.chat_placeholder.split(' ', 1)[1] }}"><button>{{ t.send }}</button></form><div id="log" aria-live="polite"></div>
+{% endcall %}
+{% endblock %}

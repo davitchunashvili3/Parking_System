@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% block main %}
+<h1>{{ t.nav_bookings }}</h1>
+<div class="columns form-first">
+  <section>
+    <h2>{{ t.book_title }}</h2>
+    <form id="book">
+      {{ m.plate(t) }}
+      <label class="field"><span>{{ t.starts }}</span><input type="datetime-local" name="starts" min="{{ now }}" value="{{ now }}" required></label>
+      <div class="row">
+        <label class="field"><span>{{ t.duration }}, {{ t.min }}</span><input type="number" name="minutes" min="15" max="1440" step="15" value="120" required></label>
+        <label class="field"><span>{{ t.category }}</span><select name="category">{{ m.options(t, lot.CATEGORIES) }}</select></label>
+      </div>
+      <label class="field"><span>{{ t.building }}</span><select name="building">{{ m.options(t, lot.BUILDINGS, 'building_') }}</select></label>
+      <label class="field"><span>{{ t.rain }}</span><select name="rain">{{ m.options(t, ('unknown', 'yes', 'no')) }}</select></label>
+      <button class="primary">{{ t.book }}</button>
+    </form>
+    <div id="risk" aria-live="polite"></div>
+  </section>
+  <section>
+    <div class="head"><div><h2>{{ t.bookings_title }}</h2><p class="muted small">{{ t.optimize_note }}</p></div><button id="optimize" type="button">{{ t.optimize }}</button></div>
+    <div id="optimized" aria-live="polite"></div>
+    <div class="table-scroll"><table id="list"></table></div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% block main %}
+<h1>{{ t.nav_settings }}</h1>
+<div class="columns even">
+  <section>
+    <h2>{{ t.tariffs_title }}</h2>
+    <p class="muted small">{{ t.tariffs_note }}</p>
+    <form id="tariffs"><div class="table-scroll"><table id="bands"></table></div>
+      <div class="row buttons"><button class="primary">{{ t.save }}</button><button type="button" id="add">{{ t.add_band }}</button></div>
+    </form>
+  </section>
+  <section>
+    <h2>{{ t.vehicles_title }}</h2>
+    <p class="muted small">{{ t.vehicles_note }}</p>
+    <form id="vehicle">
+      <div class="row">{{ m.plate(t) }}<label class="field"><span>{{ t.owner }}</span><input name="owner" maxlength="80"></label></div>
+      <fieldset class="checks">{% for p in ("vip", "disabled", "electric", "blocked") %}<label><input type="checkbox" name="{{ p }}"> {{ t['permit_' ~ p] }}</label>{% endfor %}</fieldset>
+      <button class="primary">{{ t.save }}</button>
+    </form>
+    <div class="table-scroll"><table id="vehicles"></table></div>
+  </section>
+</div>
+{% endblock %}

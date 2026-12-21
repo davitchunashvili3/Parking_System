@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t['nav_' ~ page] }} | {{ t.app }}</title>
+<script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")</script>
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link rel="preload" href="{{ url_for('static', filename='fonts/firago-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body data-now="{{ now }}">
+<a class="skip" href="#main">{{ t.skip }}</a>
+<svg hidden>
+  <symbol id="i-disabled" viewBox="0 0 24 24"><circle cx="10" cy="4" r="2.2"/><path d="M10 8v6h6l3 6M10 10.5h5M8 11.2a5.3 5.3 0 1 0 6.6 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ev" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-6z"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand" href="/"><b aria-hidden="true">P</b><span>{{ t.app }}</span></a>
+  <nav aria-label="{{ t.app }}">
+    {%- for path, name in pages.items() %}
+    <a href="/{{ path }}"{% if name == page %} aria-current="page"{% endif %}>{{ t['nav_' ~ name] }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="tools">
+    {%- for code, label in (("ka", "ქარ"), ("en", "Eng")) %}
+    <a href="/lang/{{ code }}?back={{ '' if page == 'dashboard' else page }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ label }}</a>
+    {%- endfor %}
+    <button id="theme" type="button" aria-label="{{ t.theme }}" title="{{ t.theme }}"><svg><use href="#i-theme"/></svg></button>
+  </div>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer><span class="sim">{{ t.simulated }}</span> {{ t.simulated_note }}</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="strings" type="application/json">{{ t|tojson }}</script>
+<script id="lot" type="application/json">{{ {"map": lot.MAP, "categories": lot.CATEGORIES, "bays": lot.BAYS|length}|tojson }}</script>
+<script type="module" src="{{ url_for('static', filename=page ~ '.js') }}"></script>
+</body>
+</html>
