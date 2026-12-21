@@ -146,6 +146,14 @@ def test_not_a_picture():
         neural.read_plate(b"not a picture")
 
 
+def test_a_very_tall_photo_is_not_enlarged(monkeypatch):
+    # Widening a 1x1600 strip to 800 px would take 4 GB. This one stays small even if the check is lost.
+    monkeypatch.setattr(neural.ndimage, "uniform_filter", lambda *_: pytest.fail("the strip was processed"))
+    out = BytesIO()
+    Image.new("L", (20, 1600)).save(out, "PNG")
+    assert neural.read_plate(out.getvalue()) is None
+
+
 # --- NLP: none of these phrases are in the training examples
 
 NOW = datetime(2026, 12, 22, 12, 0)

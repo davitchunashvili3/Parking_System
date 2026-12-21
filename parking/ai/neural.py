@@ -107,6 +107,8 @@ def read_plate(data: bytes):
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
         raise ValueError("not an image") from None
     photo.thumbnail((1600, 1600))
+    if photo.height > 4 * photo.width:  # not a photo of a car, and enlarging a thin strip would exhaust memory
+        return None
     if photo.width < 800:  # small crops: enlarge so that characters have enough pixels
         photo = photo.resize((800, round(photo.height * 800 / photo.width)), Image.Resampling.BICUBIC)
     gray = np.asarray(photo, np.float32)
